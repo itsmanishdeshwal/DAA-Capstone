@@ -1,0 +1,9 @@
+parcel_id,destination,priority,deadline,weight,value
+P01,North,5,4,4,20
+P02,South,3,8,6,25
+P03,East,4,6,5,24
+P04,West,2,12,3,10
+P05,Central,5,3,7,35
+P06,Airport,4,10,4,18
+P07,Market,3,7,2,12
+P08,Station,1,15,5,14

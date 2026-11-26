@@ -1,0 +1,53 @@
+\nMINI-COURIER PLANNER
+Plan parcels for one trip, pack the best set, and create a short delivery route.
+Parcel fields: ID, destination, priority, deadline, weight, value.
+Road network: undirected weighted graph; edge weights are distances.
+Box capacity is configurable. Distances are illustrative sample units.
+\n1) PRIORITIZED PARCELS
+ P05 | Central    | deadline= 3h | priority=5 | weight=7 | value=35
+ P01 | North      | deadline= 4h | priority=5 | weight=4 | value=20
+ P03 | East       | deadline= 6h | priority=4 | weight=5 | value=24
+ P07 | Market     | deadline= 7h | priority=3 | weight=2 | value=12
+ P02 | South      | deadline= 8h | priority=3 | weight=6 | value=25
+ P06 | Airport    | deadline=10h | priority=4 | weight=4 | value=18
+ P04 | West       | deadline=12h | priority=2 | weight=3 | value=10
+ P08 | Station    | deadline=15h | priority=1 | weight=5 | value=14
+\n2) OPTIMAL PACKING (capacity = 15)
+P01 -> North (weight=4, value=20)
+P03 -> East (weight=5, value=24)
+P07 -> Market (weight=2, value=12)
+P06 -> Airport (weight=4, value=18)
+Total packed weight: 15 / 15
+Maximum total value: 74
+\n3) SHORTEST PATHS FROM DEPOT
+Depot to Airport: 8 | path: Depot -> Airport
+Depot to Central: 3 | path: Depot -> Central
+Depot to Depot: 0 | path: Depot
+Depot to East: 5 | path: Depot -> East
+Depot to Market: 6 | path: Depot -> Market
+Depot to North: 4 | path: Depot -> North
+Depot to South: 6 | path: Depot -> South
+Depot to Station: 9 | path: Depot -> Station
+Depot to West: 7 | path: Depot -> West
+\n4) DELIVERY TOUR FOR SELECTED PARCELS
+Route: Depot -> North -> East -> Airport -> Market -> Depot
+Total tour distance: 27
+\n5) PERFORMANCE TEST
+\nRUNTIME BENCHMARK (milliseconds; measured on this computer)
+      N      Sorting     Knapsack     Dijkstra
+     20       0.0040       0.1560       0.0113
+     40       0.0069       0.2824       0.0210
+     80       0.0140       0.9314       0.0421
+    120       0.0223       0.8917       0.0575
+
+ERRORS:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
